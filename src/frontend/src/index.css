@@ -1,0 +1,109 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    --background: 0.085 0.008 240;
+    --foreground: 0.97 0.005 240;
+    --card: 0.12 0.01 240;
+    --card-foreground: 0.97 0.005 240;
+    --popover: 0.14 0.012 240;
+    --popover-foreground: 0.97 0.005 240;
+    --primary: 0.85 0.14 195;
+    --primary-foreground: 0.08 0.008 240;
+    --secondary: 0.15 0.012 240;
+    --secondary-foreground: 0.97 0.005 240;
+    --muted: 0.16 0.01 240;
+    --muted-foreground: 0.72 0.015 240;
+    --accent: 0.52 0.22 295;
+    --accent-foreground: 0.97 0.005 240;
+    --destructive: 0.62 0.22 27;
+    --destructive-foreground: 0.97 0.005 240;
+    --border: 0.22 0.015 240;
+    --input: 0.18 0.012 240;
+    --ring: 0.85 0.14 195;
+    --chart-1: 0.85 0.14 195;
+    --chart-2: 0.52 0.22 295;
+    --chart-3: 0.75 0.18 130;
+    --chart-4: 0.75 0.18 50;
+    --chart-5: 0.62 0.22 27;
+    --sidebar: 0.1 0.008 240;
+    --sidebar-foreground: 0.97 0.005 240;
+    --sidebar-primary: 0.85 0.14 195;
+    --sidebar-primary-foreground: 0.08 0.008 240;
+    --sidebar-accent: 0.16 0.01 240;
+    --sidebar-accent-foreground: 0.97 0.005 240;
+    --sidebar-border: 0.22 0.015 240;
+    --sidebar-ring: 0.85 0.14 195;
+    --neon-cyan: 0.85 0.14 195;
+    --neon-purple: 0.52 0.22 295;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .gradient-border {
+    position: relative;
+    background-clip: padding-box;
+  }
+
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      oklch(0.85 0.14 195),
+      oklch(0.52 0.22 295)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 20px oklch(0.85 0.14 195 / 0.4), 0 0 40px
+      oklch(0.85 0.14 195 / 0.15);
+  }
+
+  .text-glow-cyan {
+    text-shadow: 0 0 20px oklch(0.85 0.14 195 / 0.6);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: oklch(0.12 0.01 240);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.3 0.02 240);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.85 0.14 195 / 0.6);
+  }
+}
